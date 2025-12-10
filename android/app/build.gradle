@@ -78,13 +78,14 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace "com.royodriverapp"
+
     defaultConfig {
-        applicationId "com.royodriverapp"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 16
+        versionName "16.0"
     }
+
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
@@ -93,13 +94,41 @@ android {
             keyPassword 'android'
         }
     }
+
+    flavorDimensions "appType"
+
+    productFlavors {
+
+        royoDispatcher {
+            dimension "appType"
+            applicationId "com.codebrew.royodispatcher"
+            namespace "com.codebrew.royodispatcher"
+            versionCode 16
+            versionName "16.0"
+            resValue "string", "app_name", "RoyoDispatcher"
+        }
+
+      loamscape{
+            dimension "appType"
+            versionCode 1
+            versionName "1.0"
+            minSdkVersion rootProject.ext.minSdkVersion
+            targetSdkVersion rootProject.ext.targetSdkVersion
+            // applicationIdSuffix ".royoorder"
+            applicationId 'com.loamscape.dispatchers'
+            namespace 'com.loamscape.dispatchers'
+            buildConfigField "boolean", "DEBUG", "true"
+            resValue "string",
+            "app_name",
+            "Loamscape Driver"
+        }
+    }
+
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
             signingConfig signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
@@ -107,7 +136,21 @@ android {
     }
 }
 
+
 dependencies {
+     implementation(project(':react-native-signature-capture')) {
+        exclude group: 'com.android.support'
+        exclude module: 'support-compat'
+        exclude module: 'support-media-compat'
+        exclude module: 'appcompat-v7'
+    }
+    
+    implementation(project(':react-native-splash-screen')) {
+        exclude group: 'com.android.support'
+        exclude module: 'support-compat'
+        exclude module: 'support-media-compat'
+        exclude module: 'appcompat-v7'
+    }
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
 

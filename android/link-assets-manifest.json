@@ -1,0 +1,21 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "src/assets/fonts/campton-book.ttf",
+      "sha1": "2c5517a887175ce44f4596550c48b3233b40bf33"
+    },
+    {
+      "path": "src/assets/fonts/campton-light.ttf",
+      "sha1": "c095bd10aae016026bc9d7f551fdafe3a55b343b"
+    },
+    {
+      "path": "src/assets/fonts/campton-medium.ttf",
+      "sha1": "a8ce8f15c979ea970e1c87e0f730e5888083b65e"
+    },
+    {
+      "path": "src/assets/fonts/campton-semibold.ttf",
+      "sha1": "3614ffc38b233b75ce859dcee772f1a0ef7f3f0b"
+    }
+  ]
+}

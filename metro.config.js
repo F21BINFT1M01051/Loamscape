@@ -1,11 +1,19 @@
+// metro.config.js
 const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
 
-/**
- * Metro configuration
- * https://reactnative.dev/docs/metro
- *
- * @type {import('@react-native/metro-config').MetroConfig}
- */
-const config = {};
+const defaultConfig = getDefaultConfig(__dirname);
 
-module.exports = mergeConfig(getDefaultConfig(__dirname), config);
+const config = {
+  ...defaultConfig,
+  resolver: {
+    ...defaultConfig.resolver,
+    sourceExts: ['js', 'json', 'ts', 'tsx', 'jsx'],
+    alias: {
+      // Redirect old ViewPropTypes imports to the deprecated package
+      'react-native/Libraries/Components/View/ViewPropTypes':
+        'deprecated-react-native-prop-types',
+    },
+  },
+};
+
+module.exports = mergeConfig(defaultConfig, config);
