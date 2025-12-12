@@ -102,7 +102,7 @@ export default  ({defaultLanguagae}) => {
     },
     bottomSectionStyle: {
       height: height - height / 2,
-      justifyContent: 'flex-end',
+      // justifyContent: '',
       // backgroundColor:"green"
     },
     bylogging: {
@@ -139,7 +139,7 @@ export default  ({defaultLanguagae}) => {
     signUpView: {
       justifyContent: 'center',
       alignItems: 'center',
-      // paddingTop: moderateScaleVertical(10),
+      paddingTop: moderateScaleVertical(10),
     },
     signUpText: {
       color: colors.themeColor,

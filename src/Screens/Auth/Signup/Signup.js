@@ -13,6 +13,8 @@ import {
   View,
 } from 'react-native';
 import ActionSheet from 'react-native-actionsheet';
+import OTPTextInput from 'react-native-otp-textinput';
+
 // import DocumentPicker from 'react-native-document-picker';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { useSelector } from 'react-redux';
@@ -89,7 +91,9 @@ var getPhonesCallingCodeAndCountryData = null;
 export default function Signup({ route, navigation }) {
   const modalRef = useRef(null);
 
-  const {appData,  clientInfo, defaultLanguage } = useSelector(state => state?.initBoot);
+  const { appData, clientInfo, defaultLanguage } = useSelector(
+    state => state?.initBoot,
+  );
   var dummyTags = '';
   const [state, setState] = useState({
     isLoading: false,
@@ -97,18 +101,23 @@ export default function Signup({ route, navigation }) {
     phoneNumber: '',
     callingCode:
       !isEmpty(getPhonesCallingCodeAndCountryData) &&
-        (getBundleId() !== appIds.SXM2GO && getBundleId() !== appIds.speedyDelivery)
+      getBundleId() !== appIds.SXM2GO &&
+      getBundleId() !== appIds.speedyDelivery
         ? getPhonesCallingCodeAndCountryData[0]?.countryCodes[0]?.replace(
-          '-',
-          '',
-        )
-        : getBundleId() == appIds.speedyDelivery ? "1"
-          : '91',
+            '-',
+            '',
+          )
+        : getBundleId() == appIds.speedyDelivery
+        ? '1'
+        : '91',
     cca2:
       !isEmpty(getPhonesCallingCodeAndCountryData) &&
-        (getBundleId() !== appIds.SXM2GO && getBundleId() !== appIds.speedyDelivery)
+      getBundleId() !== appIds.SXM2GO &&
+      getBundleId() !== appIds.speedyDelivery
         ? getPhonesCallingCodeAndCountryData[0]?.isoCode2
-        : getBundleId() == appIds.speedyDelivery ? "DO" : 'IN',
+        : getBundleId() == appIds.speedyDelivery
+        ? 'DO'
+        : 'IN',
     allTransportation: transportationArray,
     allEmployeeTypes: employeetypeArray,
     selectedVehicleType: null,
@@ -139,7 +148,7 @@ export default function Signup({ route, navigation }) {
     isDatePicker: false,
     selectedDateField: {},
     selectedDate: new Date(),
-    additionalSelectors:[],
+    additionalSelectors: [],
     customerType: [
       { id: 1, name: 'Individual' },
       { id: 2, name: 'Retail Store' },
@@ -148,7 +157,7 @@ export default function Signup({ route, navigation }) {
     selectedCustomerType: null,
     isCustomer: false,
     vehicleTypes: [],
-    isVisible: false
+    isVisible: false,
   });
 
   const {
@@ -199,8 +208,8 @@ export default function Signup({ route, navigation }) {
   const [isSendOtpLoading, setSendOtpLoading] = useState(false);
   const [isSignupLoading, setSignupLoading] = useState(false);
   const [appHashKey, setAppHashKey] = useState('');
-  const [userData, setUserData] = useState({})
-  console.log(callingCode, 'mobilNomobilNo')
+  const [userData, setUserData] = useState({});
+  console.log(callingCode, 'mobilNomobilNo');
   const commonStyles = commonStylesFunc({ fontFamily });
 
   const updateState = data => setState(state => ({ ...state, ...data }));
@@ -296,7 +305,9 @@ export default function Signup({ route, navigation }) {
               additionalDateFields: res?.data?.documents.filter(
                 x => x?.file_type == 'Date',
               ),
-              additionalSelectors:res?.data?.documents?.filter((x)=>x?.file_type == 'selector'),
+              additionalSelectors: res?.data?.documents?.filter(
+                x => x?.file_type == 'selector',
+              ),
               dataToSet: res?.data?.documents.map((i, inx) => {
                 return {
                   type: i?.file_type,
@@ -354,7 +365,7 @@ export default function Signup({ route, navigation }) {
     }
   };
 
-  console.log(clientInfo?.is_freelancer, "fasdkjhfgkasdhlkfjhasdf")
+  console.log(clientInfo?.is_freelancer, 'fasdkjhfgkasdhlkfjhasdf');
 
   const isValidData = () => {
     const error = validator({ phoneNumber });
@@ -421,28 +432,26 @@ export default function Signup({ route, navigation }) {
 
     if (!isEmpty(addtionalTextInputs)) {
       addtionalTextInputs.map((i, inx) => {
-        console.log(i, inx, 'inxxxx')
+        console.log(i, inx, 'inxxxx');
         if (i?.contents != '' && !!i?.contents) {
           formdata.append(`files_text[${inx}][file_type]`, i?.file_type);
           formdata.append(`files_text[${inx}][id]`, i?.id);
-          formdata.append(
-            `files_text[${inx}][contents]`, i?.contents,
-          );
+          formdata.append(`files_text[${inx}][contents]`, i?.contents);
           formdata.append(`files_text[${inx}][label_name]`, i?.name);
         }
       });
     }
 
     if (!isEmpty(additionalSelectors)) {
-      additionalSelectors.map((i) => {
+      additionalSelectors.map(i => {
         if (!!i?.selectedValue) {
-          formdata.append(i?.name, i?.selectedValue?.driver_registartion_option_name);
+          formdata.append(
+            i?.name,
+            i?.selectedValue?.driver_registartion_option_name,
+          );
         } else if (i?.is_required) {
-            showError(
-              `${strings.PLEASE_SELECT
-              } ${i?.name.toLowerCase()}`,
-            );
-            return;
+          showError(`${strings.PLEASE_SELECT} ${i?.name.toLowerCase()}`);
+          return;
         }
       });
     }
@@ -624,8 +633,8 @@ export default function Signup({ route, navigation }) {
 
   const handleDynamicSelector = (selectedval, index, type) => {
     let data = cloneDeep(additionalSelectors);
-    data[index]={...data[index],selectedValue:selectedval}
-    console.log(data,'datatest');
+    data[index] = { ...data[index], selectedValue: selectedval };
+    console.log(data, 'datatest');
     updateState({ additionalSelectors: data });
   };
 
@@ -646,52 +655,59 @@ export default function Signup({ route, navigation }) {
     );
   };
 
-  const getAdditionalSelector=(item,index)=>{
-    console.log(item,'itemitem')
-    return(
-      <View
-      style={{
-        marginTop: moderateScaleVertical(10),
-        zIndex: 5,
-      }}>
+  const getAdditionalSelector = (item, index) => {
+    console.log(item, 'itemitem');
+    return (
       <View
         style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-        }}>
-        <Text
-          style={{
-            marginBottom: moderateScaleVertical(10),
-            color: colors.redColor,
-          }}>
-          {`${item?.is_required ? '* ' : ''}`}
-        </Text>
-        <Text
-          style={{
-            marginBottom: moderateScaleVertical(10),
-            fontFamily: fontFamily.medium,
-            color: colors.blackC,
-          }}>
-          {item?.name}
-        </Text>
-        
-      </View>
-      <DropDown
-        value={item?.selectedValue?.driver_registartion_option_name ? item?.selectedValue?.driver_registartion_option_name:''}
-        modalStyle={{
-          width: width - moderateScale(50),
-          position: 'relative',
+          marginTop: moderateScaleVertical(10),
+          zIndex: 5,
         }}
-        selectedIndexByProps={-1}
-        placeholder={strings.SELECT_ANS}
-        data={item?.driver_option}
-        fetchValues={(val) => handleDynamicSelector(val,index)}
-        marginBottom={0}
-      // inputStyle={{ borderColor: countryError !== '' ? colors.redColor : colors.lightGray }}
-      />
-    </View>
-    )
-  }
+      >
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}
+        >
+          <Text
+            style={{
+              marginBottom: moderateScaleVertical(10),
+              color: colors.redColor,
+            }}
+          >
+            {`${item?.is_required ? '* ' : ''}`}
+          </Text>
+          <Text
+            style={{
+              marginBottom: moderateScaleVertical(10),
+              fontFamily: fontFamily.medium,
+              color: colors.blackC,
+            }}
+          >
+            {item?.name}
+          </Text>
+        </View>
+        <DropDown
+          value={
+            item?.selectedValue?.driver_registartion_option_name
+              ? item?.selectedValue?.driver_registartion_option_name
+              : ''
+          }
+          modalStyle={{
+            width: width - moderateScale(50),
+            position: 'relative',
+          }}
+          selectedIndexByProps={-1}
+          placeholder={strings.SELECT_ANS}
+          data={item?.driver_option}
+          fetchValues={val => handleDynamicSelector(val, index)}
+          marginBottom={0}
+          // inputStyle={{ borderColor: countryError !== '' ? colors.redColor : colors.lightGray }}
+        />
+      </View>
+    );
+  };
 
   //Get Date Fields
 
@@ -700,20 +716,25 @@ export default function Signup({ route, navigation }) {
       <View
         style={{ marginVertical: moderateScaleVertical(10) }}
         key={String(index)}
-        onTouchStart={() => updateState({ isTagsShow: false })}>
+        onTouchStart={() => updateState({ isTagsShow: false })}
+      >
         <Text
           style={{
             fontSize: RFPercentage(2),
             fontFamily: fontFamily.medium,
             color: colors.lightGreyBg2,
             // marginBottom: moderateScale(10),
-          }}>
+          }}
+        >
           {type?.name}
           {type?.is_required ? '*' : ''}
         </Text>
         <TouchableOpacity
           onPress={() =>
-            updateState({ isDatePicker: !isDatePicker, selectedDateField: type })
+            updateState({
+              isDatePicker: !isDatePicker,
+              selectedDateField: type,
+            })
           }
           activeOpacity={0.7}
           style={{
@@ -723,9 +744,14 @@ export default function Signup({ route, navigation }) {
             borderColor: colors.borderLight,
             justifyContent: 'center',
             paddingHorizontal: moderateScale(10),
-          }}>
+          }}
+        >
           <Text
-            style={{ fontFamily: fontFamily.regular, fontSize: RFPercentage(1.5) }}>
+            style={{
+              fontFamily: fontFamily.regular,
+              fontSize: RFPercentage(1.5),
+            }}
+          >
             {!!type.contents
               ? moment(type.contents).format('DD-MMMM-YYYY')
               : ''}
@@ -737,7 +763,10 @@ export default function Signup({ route, navigation }) {
 
   //Update Images
   const updateImages = (type, index) => {
-    updateState({ addtionSelectedImage: type, addtionSelectedImageIndex: index });
+    updateState({
+      addtionSelectedImage: type,
+      addtionSelectedImageIndex: index,
+    });
     showActionSheet(false);
   };
 
@@ -750,13 +779,15 @@ export default function Signup({ route, navigation }) {
           marginRight: moderateScale(10),
           marginTop: moderateScale(10),
           width: moderateScale(110),
-        }}>
+        }}
+      >
         <TouchableOpacity
           onPress={() => updateImages(type, index)}
-          style={styles.imageUpload}>
+          style={styles.imageUpload}
+        >
           {addtionalImages[index].value != undefined &&
-            addtionalImages[index].value != null &&
-            addtionalImages[index].value != '' ? (
+          addtionalImages[index].value != null &&
+          addtionalImages[index].value != '' ? (
             <Image
               source={{ uri: addtionalImages[index].value }}
               style={styles.imageStyle2}
@@ -767,7 +798,8 @@ export default function Signup({ route, navigation }) {
         </TouchableOpacity>
         <Text
           numberOfLines={2}
-          style={{ ...styles.label3, minHeight: moderateScale(25) }}>
+          style={{ ...styles.label3, minHeight: moderateScale(25) }}
+        >
           {type?.name}
           {type.is_required ? '*' : ''}
         </Text>
@@ -815,7 +847,8 @@ export default function Signup({ route, navigation }) {
     return (
       <View
         onTouchStart={() => updateState({ isTagsShow: false })}
-        style={{ marginRight: moderateScale(20), marginTop: moderateScale(20) }}>
+        style={{ marginRight: moderateScale(20), marginTop: moderateScale(20) }}
+      >
         <TouchableOpacity
           onPress={() => getDoc(type, index)}
           style={{
@@ -825,11 +858,12 @@ export default function Signup({ route, navigation }) {
             borderRadius: moderateScale(4),
             borderWidth: 1,
             borderColor: colors.blue,
-          }}>
+          }}
+        >
           <Text style={styles.uploadStyle}>
             {addtionalPdfs[index].value != undefined &&
-              addtionalPdfs[index].value != null &&
-              addtionalPdfs[index].value != ''
+            addtionalPdfs[index].value != null &&
+            addtionalPdfs[index].value != ''
               ? `${addtionalPdfs[index].filename}`
               : `+ ${strings.UPLOAD}`}
           </Text>
@@ -866,7 +900,8 @@ export default function Signup({ route, navigation }) {
             onTouchStart={() => {
               updateState({ isTagsShow: false });
             }}
-            style={{ marginTop: moderateScaleVertical(10) }}>
+            style={{ marginTop: moderateScaleVertical(10) }}
+          >
             <Text style={styles.employeetypeHeadingtext}>
               {strings.EMPLOYEETYPE}
             </Text>
@@ -874,14 +909,16 @@ export default function Signup({ route, navigation }) {
               horizontal
               alwaysBounceHorizontal={false}
               style={styles.mainallEmployeeTypeStyle}
-              containerStyle={styles.employeeInnerContainer}>
+              containerStyle={styles.employeeInnerContainer}
+            >
               {allEmployeeTypes.map((i, inx) => {
                 return (
                   <TouchableOpacity
                     onPress={() => {
                       _selectedEpmloyeetype(i);
                     }}
-                    style={styles.employeeImageContainer}>
+                    style={styles.employeeImageContainer}
+                  >
                     <Image
                       source={
                         selectedEpmloyeetype == i
@@ -898,7 +935,8 @@ export default function Signup({ route, navigation }) {
                           selectedEpmloyeetype == i
                             ? colors.themeColor
                             : colors.lightGreyBg2,
-                      }}>
+                      }}
+                    >
                       {i?.typeName}
                     </Text>
                   </TouchableOpacity>
@@ -965,8 +1003,6 @@ export default function Signup({ route, navigation }) {
     updateState({ isDatePicker: false, selectedDate: new Date() });
   };
 
-
-
   const onSignupDone = () => {
     updateState({ isWaitingModal: true });
     setTimeout(() => {
@@ -984,14 +1020,16 @@ export default function Signup({ route, navigation }) {
         enableOnAndroid={true}
         contentContainerStyle={{
           flexGrow: 1,
-        }}>
+        }}
+      >
         <View style={styles.modalMainViewOTP}>
           <Text
             style={{
               fontFamily: fontFamily.bold,
               fontSize: RFPercentage(2),
               color: colors.themeColor,
-            }}>
+            }}
+          >
             OTP Verification
           </Text>
           <Text
@@ -1000,9 +1038,25 @@ export default function Signup({ route, navigation }) {
               fontSize: RFPercentage(2),
               color: colors.blackOpacity43,
               marginVertical: moderateScaleVertical(6),
-            }}>
+            }}
+          >
             Please enter 6-digit code sent to {`+${callingCode}${phoneNumber}`}
           </Text>
+          <OTPTextInput
+            containerStyle={{ marginTop: 20, alignSelf: 'center' }}
+            textInputStyle={styles.cellStyle}
+            inputCount={6}
+            autoFocus={true}
+            keyboardType="number-pad"
+            secureTextEntry={true}
+            handleTextChange={text => {
+              setOtpToShow(text);
+              if (text.length === 6) {
+                onOtpInput(text);
+              }
+            }}
+          />
+
           {/* <SmoothPinCodeInput
             containerStyle={{ alignSelf: 'center' }}
             password
@@ -1062,7 +1116,8 @@ export default function Signup({ route, navigation }) {
       statusBarColor={colors.white}
       bgColor={colors.white}
       isLoadingB={isLoading}
-      source={loaderOne}>
+      source={loaderOne}
+    >
       <Header
         headerStyle={{ backgroundColor: colors.white }}
         // hideRight={true}
@@ -1074,7 +1129,8 @@ export default function Signup({ route, navigation }) {
         style={{
           marginHorizontal: moderateScale(15),
           marginVertical: moderateScale(20),
-        }}>
+        }}
+      >
         <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
@@ -1082,7 +1138,8 @@ export default function Signup({ route, navigation }) {
           enableOnAndroid={true}
           contentContainerStyle={{
             flexGrow: 1,
-          }}>
+          }}
+        >
           <View style={styles.imageViewStyle}>
             {userImage ? (
               <TouchableOpacity onPress={() => showActionSheet(true)}>
@@ -1107,9 +1164,7 @@ export default function Signup({ route, navigation }) {
                 // autoFocus={true}
                 onChangeText={text => updateState({ fullName: text })}
                 labelStyle={styles.textInputlabel}
-
               />
-
 
               <View>
                 <Text style={styles.label2}>{strings.PHONENUMBER}</Text>
@@ -1117,7 +1172,9 @@ export default function Signup({ route, navigation }) {
               <PhoneNumberInput
                 onCountryChange={_onCountryChange}
                 onChangePhone={phoneNumber =>
-                  updateState({ phoneNumber: phoneNumber.replace(/[^0-9]/g, '') })
+                  updateState({
+                    phoneNumber: phoneNumber.replace(/[^0-9]/g, ''),
+                  })
                 }
                 cca2={cca2}
                 phoneNumber={phoneNumber}
@@ -1140,7 +1197,8 @@ export default function Signup({ route, navigation }) {
               style={{
                 ...styles.labelTxt,
                 marginVertical: moderateScaleVertical(10),
-              }}>
+              }}
+            >
               {strings.TEAMS}
             </Text>
 
@@ -1163,21 +1221,23 @@ export default function Signup({ route, navigation }) {
                     isDriverType: false,
                     isTagsShow: false,
                   })
-                }>
+                }
+              >
                 <Text
                   style={{
                     ...styles.labelTxt,
                     marginBottom: 0,
-                  }}>
+                  }}
+                >
                   {!!selectedTeam ? selectedTeam?.name : strings.SELECT_TEAM}
                 </Text>
                 <Image source={imagePath.dropDownNew} />
               </TouchableOpacity>
 
               {isTeams && (
-                  <ScrollView
-                  nestedScrollEnabled ={true}
-                   style={{
+                <ScrollView
+                  nestedScrollEnabled={true}
+                  style={{
                     borderWidth: 1,
                     borderColor: colors.borderColorB,
                     backgroundColor: colors.white,
@@ -1189,43 +1249,47 @@ export default function Signup({ route, navigation }) {
                     minHeight: moderateScale(50),
                     borderRadius: moderateScale(5),
                     maxHeight: moderateScale(150),
-                  }}>
-                    {driverTeams?.length > 0 ? (
-                      <View>
-                        {driverTeams.map((itm, indx) => {
-                          return (
-                            <TouchableOpacity
-                              key={indx}
-                              onPress={() =>
-                                updateState({
-                                  selectedTeam: itm,
-                                  isTeams: false,
-                                })
-                              }
-                              style={{
-                                marginVertical: moderateScale(5),
-                              }}>
-                              <Text>{itm.name}</Text>
-                            </TouchableOpacity>
-                          );
-                        })}
-                      </View>
-                    ) : (
-                      <View
+                  }}
+                >
+                  {driverTeams?.length > 0 ? (
+                    <View>
+                      {driverTeams.map((itm, indx) => {
+                        return (
+                          <TouchableOpacity
+                            key={indx}
+                            onPress={() =>
+                              updateState({
+                                selectedTeam: itm,
+                                isTeams: false,
+                              })
+                            }
+                            style={{
+                              marginVertical: moderateScale(5),
+                            }}
+                          >
+                            <Text>{itm.name}</Text>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </View>
+                  ) : (
+                    <View
+                      style={{
+                        ...styles.noDataFound,
+                        backgroundColor: colors.white,
+                      }}
+                    >
+                      <Text
                         style={{
-                          ...styles.noDataFound,
-                          backgroundColor: colors.white,
-                        }}>
-                        <Text
-                          style={{
-                            fontFamily: fontFamily.medium,
-                            fontSize: RFPercentage(2),
-                          }}>
-                          {strings.NODATAFOUND}
-                        </Text>
-                      </View>
-                    )}
-                  </ScrollView>
+                          fontFamily: fontFamily.medium,
+                          fontSize: RFPercentage(2),
+                        }}
+                      >
+                        {strings.NODATAFOUND}
+                      </Text>
+                    </View>
+                  )}
+                </ScrollView>
               )}
             </View>
 
@@ -1237,7 +1301,8 @@ export default function Signup({ route, navigation }) {
                   style={{
                     ...styles.labelTxt,
                     marginVertical: moderateScaleVertical(10),
-                  }}>
+                  }}
+                >
                   {strings.CUSTOMERTYPE}
                 </Text>
 
@@ -1260,12 +1325,14 @@ export default function Signup({ route, navigation }) {
                         isDriverType: false,
                         isTagsShow: false,
                       })
-                    }>
+                    }
+                  >
                     <Text
                       style={{
                         ...styles.labelTxt,
                         marginBottom: 0,
-                      }}>
+                      }}
+                    >
                       {!!selectedCustomerType
                         ? selectedCustomerType?.name
                         : strings.SELECT_TEAM}
@@ -1287,7 +1354,8 @@ export default function Signup({ route, navigation }) {
                         minHeight: moderateScale(50),
                         borderRadius: moderateScale(5),
                         maxHeight: moderateScale(150),
-                      }}>
+                      }}
+                    >
                       <ScrollView>
                         {customerType?.length > 0 ? (
                           <View>
@@ -1303,7 +1371,8 @@ export default function Signup({ route, navigation }) {
                                   }
                                   style={{
                                     marginVertical: moderateScale(5),
-                                  }}>
+                                  }}
+                                >
                                   <Text>{itm.name}</Text>
                                 </TouchableOpacity>
                               );
@@ -1314,12 +1383,14 @@ export default function Signup({ route, navigation }) {
                             style={{
                               ...styles.noDataFound,
                               backgroundColor: colors.white,
-                            }}>
+                            }}
+                          >
                             <Text
                               style={{
                                 fontFamily: fontFamily.medium,
                                 fontSize: moderateScale(13),
-                              }}>
+                              }}
+                            >
                               {strings.NODATAFOUND}
                             </Text>
                           </View>
@@ -1336,7 +1407,8 @@ export default function Signup({ route, navigation }) {
                 fontSize: RFPercentage(2),
                 fontFamily: fontFamily.medium,
                 color: colors.lightGreyBg2,
-              }}>
+              }}
+            >
               {strings.TAGS}
             </Text>
 
@@ -1356,7 +1428,8 @@ export default function Signup({ route, navigation }) {
                   paddingHorizontal: 3,
                   justifyContent: 'center',
                   borderColor: colors.borderLight,
-                }}>
+                }}
+              >
                 <View>
                   {selectedTags?.length > 0 && (
                     <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
@@ -1377,7 +1450,8 @@ export default function Signup({ route, navigation }) {
                               justifyContent: 'space-around',
                               borderRadius: moderateScale(5),
                               paddingVertical: moderateScale(3),
-                            }}>
+                            }}
+                          >
                             <Image
                               source={imagePath.ic_cross}
                               style={{
@@ -1391,7 +1465,8 @@ export default function Signup({ route, navigation }) {
                               style={{
                                 fontFamily: fontFamily.regular,
                                 marginLeft: 3,
-                              }}>
+                              }}
+                            >
                               {item?.name}
                             </Text>
                           </TouchableOpacity>
@@ -1422,7 +1497,8 @@ export default function Signup({ route, navigation }) {
                     shadowOffset: { width: 0, height: 1 },
                     shadowOpacity: 0.1,
                     width: '100%',
-                  }}>
+                  }}
+                >
                   {driverTagsAry?.length > 0 ? (
                     <View style={{ flexWrap: 'wrap', flexDirection: 'row' }}>
                       {driverTagsAry.map((item, index) => {
@@ -1438,7 +1514,8 @@ export default function Signup({ route, navigation }) {
                               backgroundColor: selectedTags.includes(item)
                                 ? colors.themeColor
                                 : colors.borderColorB,
-                            }}>
+                            }}
+                          >
                             <Text
                               numberOfLines={2}
                               style={{
@@ -1446,7 +1523,8 @@ export default function Signup({ route, navigation }) {
                                 color: selectedTags.includes(item)
                                   ? colors.white
                                   : colors.black,
-                              }}>
+                              }}
+                            >
                               {item?.name}
                             </Text>
                           </TouchableOpacity>
@@ -1459,7 +1537,8 @@ export default function Signup({ route, navigation }) {
                         style={{
                           fontFamily: fontFamily.medium,
                           fontSize: moderateScale(13),
-                        }}>
+                        }}
+                      >
                         {strings.NODATAFOUND}
                       </Text>
                     </View>
@@ -1471,7 +1550,8 @@ export default function Signup({ route, navigation }) {
               <>
                 <View
                   onTouchStart={() => updateState({ isTagsShow: false })}
-                  style={{ marginVertical: moderateScaleVertical(5) }}>
+                  style={{ marginVertical: moderateScaleVertical(5) }}
+                >
                   <Text style={styles.label}>{strings.TRASNPORTATION}</Text>
                 </View>
 
@@ -1479,7 +1559,8 @@ export default function Signup({ route, navigation }) {
                   <ScrollView
                     horizontal
                     alwaysBounceHorizontal={false}
-                    style={styles.transporationOuterContainer}>
+                    style={styles.transporationOuterContainer}
+                  >
                     {allTransportation?.map((i, inx) => {
                       if (savedShortCode === shortCodes.drus && inx == 0)
                         return;
@@ -1492,16 +1573,29 @@ export default function Signup({ route, navigation }) {
                             ]}
                             onPress={() => {
                               _selectedTransportation(i);
-                            }}>
+                            }}
+                          >
                             {selectedVehicleType == i ? (
                               <Image
-                                style={{ position: 'absolute', end: 5, top: 10, }}
+                                style={{
+                                  position: 'absolute',
+                                  end: 5,
+                                  top: 10,
+                                }}
                                 source={imagePath.blue_tik}
                               />
                             ) : null}
 
                             <Image
-                             style={i?.id == 6 ? {height: moderateScale(30), width:moderateScale(30), resizeMode:'contain'} : {}}
+                              style={
+                                i?.id == 6
+                                  ? {
+                                      height: moderateScale(30),
+                                      width: moderateScale(30),
+                                      resizeMode: 'contain',
+                                    }
+                                  : {}
+                              }
                               source={
                                 selectedVehicleType == i
                                   ? i.activeIcon
@@ -1528,11 +1622,10 @@ export default function Signup({ route, navigation }) {
                 return getDateFields(item, index);
               })}
 
-               {!isEmpty(additionalSelectors)&&
-                additionalSelectors.map((item,index)=>{
-                 return getAdditionalSelector(item,index)
-                })
-                }
+            {!isEmpty(additionalSelectors) &&
+              additionalSelectors.map((item, index) => {
+                return getAdditionalSelector(item, index);
+              })}
 
             {!!(addtionalImages && addtionalImages?.length) && (
               <View style={styles.viewStyleForUploadImage}>
@@ -1582,7 +1675,8 @@ export default function Signup({ route, navigation }) {
       />
       <Modal
         isVisible={isWaitingModal}
-        style={{ margin: 0, justifyContent: 'flex-end' }}>
+        style={{ margin: 0, justifyContent: 'flex-end' }}
+      >
         <View style={styles.modalMainView}>
           <Text style={styles.thanksMsgTxt}>{strings.THANKS_MSG}</Text>
           <Text style={styles.signupDoneTxt}>
@@ -1606,15 +1700,13 @@ export default function Signup({ route, navigation }) {
         }}
       />
 
-      {
-        isVisible && (
-          <BottomSheetForm
-            onCloseSheet={() => updateState({ isVisible: false })}
-            onSignupDone={onSignupDone}
-            userDataSignup={userData}
-          />
-        )
-      }
+      {isVisible && (
+        <BottomSheetForm
+          onCloseSheet={() => updateState({ isVisible: false })}
+          onSignupDone={onSignupDone}
+          userDataSignup={userData}
+        />
+      )}
     </WrapperContainer>
   );
 }

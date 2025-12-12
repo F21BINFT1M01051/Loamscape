@@ -14,6 +14,7 @@ import strings from './../constants/lang/index';
 import { setUserData } from './utils';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import { API_BASE_URL } from '../config/urls';
+import { RFPercentage } from 'react-native-responsive-fontsize';
 
 // const getCurrentLocation = type =>
 //   new Promise((resolve, reject) => {
@@ -94,7 +95,7 @@ const showErrorOnModal = (modalRef = null, message = '', duration = 2000) => {
     textStyle: {
       color: colors.white, // text color
       fontFamily: fontFamily.medium,
-      fontSize: textScale(12),
+      fontSize: RFPercentage(2),
     },
     style: {
       alignItems: 'center',
@@ -116,7 +117,7 @@ const showError = (message, duration = 1850) => {
     textStyle: {
       color: colors.white, // text color
       fontFamily: fontFamily.medium,
-      fontSize: textScale(12),
+      fontSize: RFPercentage(2),
     },
     // autoHide: true,
     duration: duration,
@@ -134,7 +135,7 @@ const showSuccess = (message, duration = 1500) => {
     textStyle: {
       color: colors.white, // text color
       fontFamily: fontFamily.medium,
-      fontSize: textScale(12),
+      fontSize: RFPercentage(2),
     },
     duration: duration,
   });

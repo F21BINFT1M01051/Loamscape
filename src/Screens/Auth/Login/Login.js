@@ -76,14 +76,14 @@ export default function Login({ navigation, route }) {
     isLoading: false,
     callingCode:
       !isEmpty(getPhonesCallingCodeAndCountryData) &&
-      getBundleId() !== appIds.SXM2GO
+      getBundleId() !== appIds.loamscape
         ? getPhonesCallingCodeAndCountryData[0].countryCodes[0]
         : !!clientInfo?.get_country_set?.phonecode
         ? clientInfo?.get_country_set?.phonecode
         : '91',
     cca2:
       !isEmpty(getPhonesCallingCodeAndCountryData) &&
-      getBundleId() !== appIds.SXM2GO
+      getBundleId() !== appIds.loamscape
         ? getPhonesCallingCodeAndCountryData[0].isoCode2
         : !!clientInfo?.get_country_set?.code
         ? clientInfo?.get_country_set?.code
@@ -178,7 +178,7 @@ export default function Login({ navigation, route }) {
 
   const getColors = () => {
     switch (getBundleId()) {
-      case appIds.lOPHT:
+      case appIds.loamscape:
         return colors.white;
       default:
         return colors.black;
@@ -211,22 +211,23 @@ export default function Login({ navigation, route }) {
     updateState({
       callingCode:
         !isEmpty(getPhonesCallingCodeAndCountryData) &&
-        getBundleId() !== appIds.SXM2GO &&
-        getBundleId() !== appIds.speedyDelivery
+        getBundleId() !== appIds.loamscape &&
+        getBundleId() !== appIds.loamscape
           ? getPhonesCallingCodeAndCountryData[0].countryCodes[0]
           : !isEmpty(getPhonesCallingCodeAndCountryData) &&
-            getBundleId() == appIds.speedyDelivery
+            getBundleId() == appIds.loamscape
           ? '1'
           : !!clientInfo?.get_country_set?.phonecode
           ? clientInfo?.get_country_set?.phonecode
           : '91',
       cca2:
         !isEmpty(getPhonesCallingCodeAndCountryData) &&
-        getBundleId() !== appIds.SXM2GO &&
-        getBundleId() !== appIds.speedyDelivery
+        getBundleId() !== appIds.loamscape &&
+        getBundleId() !== appIds.loamscape
+
           ? getPhonesCallingCodeAndCountryData[0].isoCode2
           : !isEmpty(getPhonesCallingCodeAndCountryData) &&
-            getBundleId() == appIds.speedyDelivery
+            getBundleId() == appIds.loamscape
           ? 'DO'
           : !!clientInfo?.get_country_set?.code
           ? clientInfo?.get_country_set?.code
@@ -301,7 +302,7 @@ export default function Login({ navigation, route }) {
       statusBarColor={colors.white}
       bgColor={colors.white}
     >
-      {!!(getBundleId() == appIds.royoorder) && (
+      {!!(getBundleId() == appIds.loamscape) && (
         <Header
           leftIcon={imagePath.backArrow}
           // centerTitle={title}
@@ -320,7 +321,7 @@ export default function Login({ navigation, route }) {
         style={{
           flex: 1,
           marginHorizontal: 20,
-          marginTop: getBundleId() == appIds.lOPHT ? 50 : 0,
+          marginTop: getBundleId() == appIds.loamscape ? 50 : 0,
           // backgroundColor:"red"
         }}
       >
@@ -336,16 +337,14 @@ export default function Login({ navigation, route }) {
           ) : (
             <ScaledImage
               width={
-                getBundleId() == appIds.lOPHT
-                  ? moderateScale(width)
-                  : moderateScale(width / 2)
+              300
               }
-              height={moderateScale(width / 2)}
+              height={300}
               source={
                 clientInfo && (clientInfo?.logo || clientInfo?.dark_logo)
                   ? {
                       uri: isDarkMode
-                        ? clientInfo?.dark_logo
+                        ? clientInfo?.logo
                         : clientInfo?.logo,
                     }
                   : imagePath.logo
@@ -361,11 +360,11 @@ export default function Login({ navigation, route }) {
         >
           <View style={styles.bottomSectionStyle}>
             <Text style={styles.loginUsing}>
-              {getBundleId() == appIds.glavour
+              {getBundleId() == appIds.loamscape
                 ? strings.LOGINUSING + ' ' + strings.PHONENUMBER
                 : strings.LOGINUSING}
             </Text>
-            {getBundleId() != appIds.glavour ? (
+            {getBundleId() != appIds.loamscape ? (
               <Text style={styles.loginUsing}>{strings.PHONENUMBER}</Text>
             ) : null}
             <Text style={styles.weneedCompany}>
@@ -389,7 +388,7 @@ export default function Login({ navigation, route }) {
                 color={colors.black}
                 borderColor={colors.themeColor}
                 callingCodeTextStyle={styles.callingCodeTextStyle}
-                maxLength={getBundleId() == appIds.superApp ? 9 : 15}
+                maxLength={getBundleId() == appIds.loamscape ? 9 : 15}
                 // color={isDarkMode ? MyDarkTheme.colors.text : null}
               />
             </View>
@@ -399,7 +398,7 @@ export default function Login({ navigation, route }) {
               textStyle={{ color: getColors() }}
               btnText={strings.LOGIN}
               colorsArray={
-                getBundleId() == appIds.lOPHT
+                getBundleId() == appIds.loamscape
                   ? [colors.lophtBlue, colors.lophtBlue]
                   : [colors.themeColor, colors.themeColor]
               }

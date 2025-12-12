@@ -1,5 +1,5 @@
 {
-  "name": "RoyoDriverApp",
+  "name": "LoamscapeDispatchers",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -59,6 +59,7 @@
     "react-native-localize": "^3.6.0",
     "react-native-maps": "^1.26.19",
     "react-native-modal": "^14.0.0-rc.1",
+    "react-native-otp-textinput": "^1.1.7",
     "react-native-otp-verify": "^1.1.8",
     "react-native-paper": "^5.14.5",
     "react-native-popup-menu": "^0.18.0",

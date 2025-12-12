@@ -77,9 +77,10 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.royodriverapp"
+    namespace "com.loamscape.dispatchers"
 
     defaultConfig {
+         applicationId "com.loamscape.dispatchers"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 16
@@ -92,35 +93,6 @@ android {
             storePassword 'android'
             keyAlias 'androiddebugkey'
             keyPassword 'android'
-        }
-    }
-
-    flavorDimensions "appType"
-
-    productFlavors {
-
-        royoDispatcher {
-            dimension "appType"
-            applicationId "com.codebrew.royodispatcher"
-            namespace "com.codebrew.royodispatcher"
-            versionCode 16
-            versionName "16.0"
-            resValue "string", "app_name", "RoyoDispatcher"
-        }
-
-      loamscape{
-            dimension "appType"
-            versionCode 1
-            versionName "1.0"
-            minSdkVersion rootProject.ext.minSdkVersion
-            targetSdkVersion rootProject.ext.targetSdkVersion
-            // applicationIdSuffix ".royoorder"
-            applicationId 'com.loamscape.dispatchers'
-            namespace 'com.loamscape.dispatchers'
-            buildConfigField "boolean", "DEBUG", "true"
-            resValue "string",
-            "app_name",
-            "Loamscape Driver"
         }
     }
 

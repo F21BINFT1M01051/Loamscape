@@ -2,6 +2,8 @@ import React, { useEffect, useState, useRef } from 'react';
 import { Image, Text, TouchableOpacity, View } from 'react-native';
 import { getBundleId } from 'react-native-device-info';
 // import SmoothPinCodeInput from 'react-native-smooth-pincode-input';
+import OTPTextInput from 'react-native-otp-textinput';
+
 import { useSelector } from 'react-redux';
 import ButtonWithLoader from '../../Components/ButtonWithLoader';
 import { loaderOne } from '../../Components/Loaders/AnimatedLoaderFiles';
@@ -153,7 +155,7 @@ export default function ShortCode({ route, navigation }) {
 
   useEffect(() => {
     if (!!shortCodeDataInfo && !isEmpty(shortCodeDataInfo)) {
-      if (getBundleId() == appIds?.flank) {
+      if (getBundleId() == appIds?.loamscape) {
         setTimeout(() => {
           SplashScreen.hide();
         }, 100);
@@ -200,7 +202,7 @@ export default function ShortCode({ route, navigation }) {
             shortCodeDataInfo: res?.data,
           });
 
-          if (getBundleId() == appIds.royoorder) {
+          if (getBundleId() == appIds.loamscape) {
             if (saveShortCode && !shortCodeParam) {
               _redirectToLogin(res?.data);
             } else {
@@ -209,7 +211,7 @@ export default function ShortCode({ route, navigation }) {
               });
             }
           } else {
-            if (getBundleId() == appIds.flank) {
+            if (getBundleId() == appIds.loamscape) {
               updateState({
                 initapiresponse: true,
               });
@@ -226,8 +228,8 @@ export default function ShortCode({ route, navigation }) {
   };
   const animationVideo = () => {
     switch (getBundleId()) {
-      case appIds?.flank:
-        return imagePath.flank;
+      case appIds?.loamscape:
+        return imagePath.loamscape;
     }
   };
 
@@ -265,9 +267,14 @@ export default function ShortCode({ route, navigation }) {
       </View>
     );
   };
+
+  const bundleId = getBundleId();
+  console.log('bundleId.........', bundleId);
+  console.log('appIds.........', appIds);
+
   const _renderSplash = () => {
     switch (getBundleId()) {
-      case appIds.flank:
+      case appIds.loamscape:
         return animatedSplash();
       default:
         return imageSplash();
@@ -411,29 +418,21 @@ export default function ShortCode({ route, navigation }) {
               <Text style={styles.weneedCompany}>
                 {strings.WENEDDCOMPNAYCODE}
               </Text>
-              {/* <View style={{marginTop: moderateScale(20)}}>
-                <SmoothPinCodeInput
-                  containerStyle={{alignSelf: 'center'}}
-                  password
-                  mask={<View style={styles.maskStyle} />}
-                  cellSize={width / 8}
-                  codeLength={6}
-                  cellSpacing={10}
-                  editable={true}
-                  cellStyle={styles.cellStyle}
-                  cellStyleFocused={styles.cellStyleFocused}
-                  textStyle={styles.textStyleCodeInput}
-                  textStyleFocused={styles.textStyleFocused}
-                  inputProps={{
-                    autoCapitalize: 'none',
+              <View style={{ marginTop: moderateScale(20) }}>
+                <OTPTextInput
+                  containerStyle={{ marginTop: 20 }}
+                  textInputStyle={styles.cellStyle}
+                  handleTextChange={text => {
+                    updateState({ shortCodeShow: text });
+                    if (text.length === 6) {
+                      onOtpInput(text);
+                    }
                   }}
-                  value={shortCodeShow}
-                  autoFocus={false}
-                  keyboardType={'default'}
-                  onTextChange={shortCodeShow => updateState({shortCodeShow})}
-                  onFulfill={code => onOtpInput(code)}
+                  inputCount={6}
+                  keyboardType="default"
+                  autoFocus={true}
                 />
-              </View> */}
+              </View>
               <View
                 style={{
                   marginTop: moderateScaleVertical(20),
@@ -450,9 +449,9 @@ export default function ShortCode({ route, navigation }) {
                   }}
                 />
 
-                {/* <Text style={styles.whereCanIhelp}>
+                <Text style={styles.whereCanIhelp}>
                   {strings.WHEREICANSIGNUP}
-                </Text> */}
+                </Text> 
               </View>
             </View>
           </View>

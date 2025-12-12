@@ -134,5 +134,7 @@ export default {
   carMarker: require('../assets/images/ic_topviewcar.png'),
   icCalendarInActive: require('../assets/images/ic_calendarlined.png'),
 
+  loamscape:require('../assets/Flank.mp4'),
+
 
 };
